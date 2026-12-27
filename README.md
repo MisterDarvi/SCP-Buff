@@ -1,59 +1,94 @@
 # SCP-Buff
-SCPBuff is a plugin for SCP: Secret Laboratory servers that allows you to fine-tune the parameters of SCP objects, including health (HP) and humus shield (HS). The plugin provides administrators with flexible control over the game's balance.
 
-| Framework | Version    |  Release                                                              |
-|:---------:|:----------:|:----------------------------------------------------------------------:|
-| Exiled    | ≥ 9.13.X    | [⬇️](https://github.com/MisterDarvi/SCP-Buff/releases)        |
-| LabAPI    | ≥ 1.1.5      | [⬇️](https://github.com/MisterDarvi/SCP-Buff/releases) |
-
-## 🍵Main features
-📊 Configure HP and HS for each SCP via the config
-
-🔒 Automatically replace disabled SCPs with other roles (scientist, D-class, security)
-
-⚡ Instantly apply settings when spawning
-
-👑 Special rights for administrators (the ability to spawn any SCP if set to true in the config, if set to false, the administrator will not be able to spawn a specific SCP)
-
-🦴 Special settings for SCP-3114 (skeleton) with HS restriction
-
-## 💿Installation
- Download the latest version of **`SCPBuff.dll`** from the releases
-
- Place the file in the **`Plugins`** folder of your server
-
- Configure the **`SCPBuff.yml`** configuration file
+SCPBuff is a plugin for SCP: Secret Laboratory servers that gives administrators flexible control over game balance. It lets you fine-tune the stats of SCPs and other roles, including health (HP) and Hume Shield (HS).
 
 
+| Framework | Version | File to download |
+|:---------:|:-------:|:----------------:|
+| EXILED | 9.15.3+ | [`SCPBuff-Exiled.dll`](https://github.com/MisterDarvi/SCP-Buff/releases) |
+| LabAPI | 1.1.7+ | [`SCPBuff-LabAPI.dll`](https://github.com/MisterDarvi/SCP-Buff/releases) |
 
+> Install **only one** of the two DLLs.
 
-# Configuration
-## Configuration example:
+## 🍵 Features
+
+- 📊 HP and Hume Shield for any role, both SCPs and humans
+- 🔒 Disabled roles are replaced with a random fallback role
+- 👑 God mode per role (god mode given by admins is left untouched)
+- 💬 In-game commands, saved between restarts
+- 🌍 6 languages: English, Russian, French, Portuguese, German, Polish
+
+## 💿 Installation
+
+### EXILED
+1. Download `SCPBuff-Exiled.dll` from [Releases](https://github.com/MisterDarvi/SCP-Buff/releases).
+2. Put it into `EXILED/Plugins/`.
+3. Restart the server.
+
+Harmony (`0Harmony.dll`) normally comes with EXILED.
+Config: the `scpbuff` section of `EXILED/Configs/<port>-config.yml`.
+
+### LabAPI
+1. Download `SCPBuff-LabAPI.dll` from [Releases](https://github.com/MisterDarvi/SCP-Buff/releases).
+2. Put it into `LabAPI/plugins/<port>/` (or `global`).
+3. **Harmony is required.** If `0Harmony.dll` is not installed yet, download [Lib.Harmony 2.2.2](https://www.nuget.org/packages/Lib.Harmony/2.2.2), open the `.nupkg` as a zip archive and copy `lib/net48/0Harmony.dll` into `LabAPI/dependencies/<port>/` (or `global`).
+4. Restart the server.
+
+Config: `LabAPI/configs/<port>/SCPBuff/config.yml`.
+
+## ⚙️ Configuration
+
+```yaml
+debug: false
+# en, ru, fr, pt, de, pl
+language: en
+# do not touch players with bypass mode
+skip_bypass_players: true
+# given instead of a disabled role
+fallback_roles:
+- ClassD
+- Scientist
+- FacilityGuard
+role_configs:
+  Scp173:
+    health: 4500
+    hume_shield: 750
     is_enabled: true
-    debug: false
-    scp_configs:
-      Scp173:
-        health: 5000
-        hume_shield: 1238
-        is_enabled: true
-      Scp096:
-        health: 3000
-        hume_shield: 550
-        is_enabled: true
-      Scp3114:
-        health: 550
-        hume_shield: 100
-        is_enabled: true
-        
-# Work features
+    is_god: false
+  ClassD:
+    health: 100
+    hume_shield: 0
+    is_enabled: true
+    is_god: false
+```
 
-- SCP-3114 has a hard limit of 550 HP and a maximum of 100 HS
-- When SCP is disabled, regular players receive a random alternative role
+`0` in `health` or `hume_shield` keeps the game value. Restart the server after changing the config.
+EXILED also has the standard `is_enabled` option for the whole plugin.
 
-# Requirements
-**EXILED 9.6.1** or later
+## ⌨️ Commands
 
-Also, if you notice any bugs, please inform the plugin owner on Discord: @mrdarvi
+Permission: `scpbuff.admin`. Aliases: `buff`, `scpconfig`.
 
-# An example in the photo
+| Command | Description |
+|---|---|
+| `scpbuff list` | Show all configured roles |
+| `scpbuff status <role>` | Show one role |
+| `scpbuff hp <roles\|all> <number>` | Set HP |
+| `scpbuff hs <roles\|all> <number>` | Set Hume Shield |
+| `scpbuff god <roles\|all> <on/off>` | Toggle god mode |
+| `scpbuff enable <roles\|all>` | Enable roles |
+| `scpbuff disable <roles\|all>` | Disable roles |
+| `scpbuff reset <roles\|all>` | Restore config values |
+| `scpbuff reload` | Reread `overrides.txt` |
+
+Several roles are separated by commas: `scpbuff hp 173,096 5000`.
+
+Command changes are stored in `overrides.txt` and take priority over the config.
+
+## 🐞 Bugs
+
+Report bugs or get help on Discord: **@mrdarvi**
+
+## 📷 Screenshot
+
 ![scpbuff](https://github.com/user-attachments/assets/08bda5bb-d846-441f-9b08-e3070a33834f)
