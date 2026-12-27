@@ -5,11 +5,11 @@ using System.Runtime.InteropServices;
 // General information about an assembly is provided through the following
 // set of attributes. Change these attribute values to modify the information
 // associated with an assembly.
-[assembly: AssemblyTitle("SCPBuff.LabApi")]
+[assembly: AssemblyTitle("SCPBuff.Exiled")]
 [assembly: AssemblyDescription("")]
 [assembly: AssemblyConfiguration("")]
 [assembly: AssemblyCompany("")]
-[assembly: AssemblyProduct("SCPBuff.LabApi")]
+[assembly: AssemblyProduct("SCPBuff.Exiled")]
 [assembly: AssemblyCopyright("Copyright ©  2026")]
 [assembly: AssemblyTrademark("")]
 [assembly: AssemblyCulture("")]
